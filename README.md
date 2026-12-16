@@ -22,18 +22,18 @@ Perfect for background job processing, such as email delivery, with built-in ret
 - **Redis:** Stores main queue, scheduled tasks, dead-letter queue, and metrics.
 - **Worker:** Continuously processes and manages tasks, including retries and failures.
 
-![Workflow Diagram](assets/archi.png)
+![Workflow Diagram](assets/redis.png)
 
 ---
 
 ## How It Works
 
 1. **Enqueue:**  
-   Producer API validates and pushes tasks to Redis (immediately or scheduled).
+   Producer API validates and pushes tasks to Redis (active redis or scheduled).
 2. **Worker Loop:**  
    - Periodically moves due scheduled tasks to the main queue.
-   - Pops tasks from the main queue and processes them (e.g., sends email).
-   - On failure, retries up to max attempts, then moves to dead-letter queue.
+   - Pops tasks from the main queue and processes them (e.g., sends email) and also updates say process_count .
+   - On failure, retries up to max attempts, then moves to dead-letter queue and also updates say failure_count.
    - Updates metrics for processed/failed tasks.
 3. **Monitoring:**  
    Both API and worker expose metrics for queue health and throughput.
