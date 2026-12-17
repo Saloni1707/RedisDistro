@@ -1,19 +1,7 @@
 # RedisDistro
 
-A fast, reliable, and extensible distributed queue system built atop Redis, written in TypeScript.  
+An in-memory distributed queue system built atop Redis, written in TypeScript.  
 Perfect for background job processing, such as email delivery, with built-in retries, scheduling, dead-letter queues, and metrics.
-
----
-
-## Features
-
-- **Redis-powered queue:** Reliable and fast task queue leveraging Redis lists and sorted sets
-- **Retry and dead-letter support:** Automatic retries for failed tasks, with configurable dead-letter queue
-- **Task scheduling:** Schedule tasks for future execution
-- **Worker-based processing:** Scalable worker system to process tasks in parallel
-- **REST API producer:** Simple HTTP API for enqueuing and monitoring tasks
-- **Metrics:** Built-in queue and worker statistics
-- **TypeScript-first:** Modern and type-safe
 
 ---
 ## Architecture Overview
