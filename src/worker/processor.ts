@@ -13,9 +13,9 @@ export async function processTasks() {
 
     const { id, task } = stored;
     try {
-      switch (task.type){
+      switch (task.type) {
         case "sendEmail":
-          await sendEmail(task.task);
+          await sendEmail(task);
           break;
         default:
           throw new Error(`Unknown task type: ${task.type}`);
@@ -25,7 +25,7 @@ export async function processTasks() {
       logger.success(`Task ${id} completed`);
     } catch (err) {
       logger.error(`Task ${id} failed: ${(err as Error).message}`);
-      await failTask(stored);
+      await failTask(stored, (err as Error).message);
     }
   }
 }
