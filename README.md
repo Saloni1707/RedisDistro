@@ -1,8 +1,7 @@
 # RedisDistro
 
-An in-memory distributed queue system built atop Redis, written in TypeScript.  
-Perfect for background job processing, such as email delivery, with built-in retries, scheduling, dead-letter queues, and metrics.
-
+An in-memory distributed queue system built using redis, it can be used as optimization layer to reduce the read pressures on our main db. The hot records can be stored inside of the redis queue, and reduce
+our overall latency.This can be seen as layer that can be added to any project to increase overall efficiency. (based on the requirements ofc!)
 ---
 ## Architecture Overview
 
